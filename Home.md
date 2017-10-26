@@ -1,7 +1,7 @@
 # Arch Linux with LUKS LVM on GPD Pocket
 Tutorial how to install Arch Linux with full disk encryption on GPD Pocket
 
-### Booting
+## Booting
 
 * Plug your USB stick with arch into the USB-A (regular usb port)
 * Plug a USB-C hub or a dock or something to give you ethernet (its possible to do everything over wifi but out of scope for this step by step as its lots of extra work)
@@ -42,7 +42,7 @@ To learn your IP you may run (or check your routers config)
 
 Then from a nicer bigger PC or Mac with a webbrowser, use the command `ssh root@IP` or use Putty,Kitty,MobaXterm on Windows.
 
-### Partitioning
+## Partitioning
 
 **Warning, this does wipe your whole disk!!!!**
 
@@ -111,7 +111,7 @@ This formats home and root as ext4 filesystems. Then designates the swap partiti
     mkswap /dev/mapper/rootvg-swap
     swapon /dev/mapper/rootvg-swap
 
-### Mounting before install
+## Mounting before install
 
 Mount root to /mnt (this is the convention while installing)  
 
@@ -166,7 +166,7 @@ Install some packages related to the GPD
 
     pacman -Syyu --force gpd-pocket-support linux-jwrdegoede-docs linux-jwrdegoede-headers
 
-### Configuring boot environment
+## Configuring boot environment
 
     nano /etc/mkinitcpio.conf
 
@@ -218,7 +218,7 @@ Have the text be
 
 CTRL+x, then y then ↵ to save and exit
 
-### Do some basic config
+## Do some basic config
 
 Create your user
 
