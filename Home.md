@@ -272,7 +272,7 @@ Configure the fan
 Uncomment all the lines that are settings.  
 CTRL+x, then y then ↵ to save and exit
 
-# Congrats, you may now reboot the system. You can install whatever desktop enviornment you like, now or after reboot. Or you can reboot to test if its working, then boot into the USB again and take a backup of your install using `clonezilla` which is included on the USB.
+## Congrats, you may now reboot the system. You can install whatever desktop enviornment you like, now or after reboot. Or you can reboot to test if its working, then boot into the USB again and take a backup of your install using `clonezilla` which is included on the USB.
 
 After the reboot you may want to install pacaur to get access to AUR. Dont do this before rebooting, and dont do it as root.
 
@@ -286,7 +286,8 @@ After the reboot you may want to install pacaur to get access to AUR. Dont do th
     cd
     rm -rf {cower,pacaur}
 
-###Credits
+### Credits 
+
 [emanuelduss](https://emanuelduss.ch/2016/03/arch-linux-installation-gpt-luks-lvm-i3/) as basis for partitioning, encryption and bootloader.  
 Hans de Goede for making the kernel  
 [njkli](https://github.com/njkli/) for compiling the kernel and updating it  
