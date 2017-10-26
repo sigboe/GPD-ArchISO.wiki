@@ -1,1 +1,1 @@
-[Booting](/GPD-Arch-LUKS-LVM/wiki#Booting)
+[Booting](/sigboe/GPD-Arch-LUKS-LVM/wiki#Booting)
