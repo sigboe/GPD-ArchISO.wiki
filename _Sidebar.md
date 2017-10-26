@@ -1,1 +1,1 @@
-[Booting](#Booting)
+[Booting](wiki#Booting)
