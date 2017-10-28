@@ -172,7 +172,7 @@ Install some packages related to the GPD
 
 Find the line starting with `HOOKS="` then make it say
 
-    HOOKS="base consolefont udev autodetect keyboard keymap modconf block encrypt lvm2 filesystems fsck"
+    HOOKS="consolefont base udev autodetect keyboard keymap modconf block encrypt lvm2 filesystems fsck"
 
 CTRL+x, then y then ↵ to save and exit  
 The order here is important. Then we will set the consolefont.
