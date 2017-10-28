@@ -272,6 +272,10 @@ Configure the fan
 Uncomment all the lines that are settings.  
 CTRL+x, then y then ↵ to save and exit
 
+Since there is no "PC speaker" (not to be confused with the speaker connected to the sound card) we get an error during boot pretaining to loading the pcspkr driver, to fix this run.
+
+    echo "blacklist pcspkr" > /etc/modprobe.d/nobeep.conf
+
 ## Congrats, you may now reboot the system. You can install whatever desktop enviornment you like, now or after reboot. Or you can reboot to test if its working, then boot into the USB again and take a backup of your install using `clonezilla` which is included on the USB.
 
 After the reboot you may want to install pacaur to get access to AUR. Dont do this before rebooting, and dont do it as root.
