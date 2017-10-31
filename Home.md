@@ -26,21 +26,7 @@ If you want to test if you have internet connection you may
 
 ### Optional
 
-If you want to be able to copy paste the commands from another PC using ssh from a Linux or Mac machine (Putty, Kitty, or MobaXterm on Windows).
-
-You just need to set a password for the root user on the live USB
-
-    passwd
-
-Then enable SSH
-
-    systemctl start sshd
-
-To learn your IP you may run (or check your routers config)
-
-    ip addr show
-
-Then from a nicer bigger PC or Mac with a webbrowser, use the command `ssh root@IP` or use Putty,Kitty,MobaXterm on Windows.
+If you want to be able to copy paste the commands from another PC using SSH follow the page on [SSH](https://github.com/sigboe/GPD-Arch-LUKS-LVM/wiki/SSH) before you continue.
 
 ## Partitioning
 
