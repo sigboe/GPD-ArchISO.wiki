@@ -1,28 +1,51 @@
 # Arch Linux with LUKS LVM on GPD Pocket
 Tutorial how to install Arch Linux with full disk encryption on GPD Pocket
 
+If you want to use an unmodified ArchISO (from https://archlinux.org ) go to [the old guide](https://github.com/sigboe/GPD-Arch-LUKS-LVM/wiki/Installing-using-unmodified-ArchISO). The following guide is for the custom ISO with preloaded drivers, settings and help files.
+
+```diff
+- The custom ISO has not yet been released and will be released shortly
+```
+
+
+## Making the USB Stick
+
+Download the ISO from the [Releases](https://github.com/sigboe/GPD-Arch-LUKS-LVM/releases) section of this repository. 
+
+Flash it to a USB Stick 2GB or more. It can be USB2 or USB3 it doesn't matter. I suggest using [etcher.io](https://etcher.io/) if you are unsure how to do this. 
+
+For more advanced methods see the [Arch Wiki](https://wiki.archlinux.org/index.php/USB_flash_installation_media#BIOS_and_UEFI_bootable_USB)
+
 ## Booting
 
-* Plug your USB stick with arch into the USB-A (regular usb port)
-* Plug a USB-C hub or a dock or something to give you ethernet (its possible to do everything over wifi but out of scope for this step by step as its lots of extra work)
+Plug your USB stick with arch into the USB-A (regular usb port)
 
-While you boot spam the Del key (if you have problems try without the charger)
+While you boot spam the Del key to get into the UEFI menu *if you have problems try without the charger*
 
-Plug back your charger or ethernet to usb-C when you see the UEFI setup screen (formerly known as BIOS back in the 90's).
+Hit left once to go to the *Save and Exit*, use the up arrow key to find the USB stick and boot from it.
 
-Hit left once to go to the menu containing save and exit, but find the USB stick as a temporary boot device.
+## Connecting to the internet
 
-You will very soon see systemd boot menu for arch usb, I press an arrow key to alt the boot process. On the main boot entry press E to edit it. Go to the end (hint the End key is Fn+ right arrow)
+Ethernet should just work, but it is only suggested if you have a USB-C dock or hub, with charging. If you connected the ehternet cable or network card after you booted you may need to run. `systemctl restart dhcpcd`
 
-add `fbcon=rotate:1` to the end and hit enter.
+For extensive information on connecting via  see the [Arch Wiki](https://wiki.archlinux.org/index.php/Wireless_network_configuration#Manual_setup). For condensed instructions read on.
 
-First command you should write is one to make the text more readable
+Check if your wireless card is up.
 
-    setfont latarcyrheb-sun32
+    ip link show wlp1s0
 
-If you want to test if you have internet connection you may 
+If its not up, you can activate it.
 
-    ping google.com
+    ip link set wlp1s0 up
+
+To see what access points are available.
+
+    iw dev wlp1s0 scan | less
+
+Connect to a WPA/WPA2 network
+
+    wpa_supplicant -i wlp1s0 -c <(wpa_passphrase "your_SSID" "your_key")
+
 
 ### Optional
 
@@ -116,54 +139,27 @@ Mount home and boot
 
 Install Arch some things needed for AUR repository and an easier text editor.
 
-    pacstrap /mnt base base-devel nano zsh grml-zsh-config
+    pacstrap /mnt base base-devel nano zsh grml-zsh-config tlp
 
 Generate the fstab
 
     genfstab -pU /mnt > /mnt/etc/fstab
 
-Remote control your installation (we need to make it boot)
+Install the [njkli](https://github.com/njkli/gpd-pocket) repository and set the console font.
+
+    gpd-setup
+
+Remote control your installation
 
     arch-chroot /mnt /usr/bin/zsh
 
 ### Install some of the GPD packages
 
-Uninstall linux (yay)
-
-    pacman -R linux
-
-add GPD repostiory
-
-    nano /etc/pacman.conf
-
-Uncomment the [multilib] repository by removing the #, its neear the bottom. Then add the following repo.
-
-    [gpd-pocket] 
-    SigLevel = Optional TrustAll 
-    Server = https://github.com/njkli/$repo/releases/download/$arch
-
-CTRL+x, then y then ↵ to save and exit
-
-Update repository
-
-    pacman -Suy
-
 Install some packages related to the GPD
 
-    pacman -Syyu --force gpd-pocket-support linux-jwrdegoede-docs linux-jwrdegoede-headers
+    pacman -Syyu --force gpd-pocket-support linux-jwrdegoede-docs linux-jwrdegoede-headers 
 
 ## Configuring boot environment
-
-    nano /etc/mkinitcpio.conf
-
-Find the line starting with `HOOKS="` then make it say
-
-    HOOKS="consolefont base udev autodetect keyboard keymap modconf block encrypt lvm2 filesystems fsck"
-
-CTRL+x, then y then ↵ to save and exit  
-The order here is important. Then we will set the consolefont.
-
-    echo "FONT=latarcyrheb-sun32" >>  /etc/vconsole.conf
 
 Then make the initramfs
 
@@ -173,7 +169,7 @@ Install the bootloader
 
     bootctl install
 
-Configure it to boot.  
+Configure bootloader  
 First we want to write down the UUID of the partition with this weird command
 
     blkid | grep mmcblk0p2 | cut -f2 -d\" > /boot/loader/entries/arch.conf
@@ -182,7 +178,7 @@ Then edit the file
 
     nano /boot/loader/entries/arch.conf
 
-You will only see the UUID. You can put it into nanos clipboard by pressing ctrl+k and paste it using ctrl+u
+You will only see the UUID. You can put it into nano's clipboard by pressing ctrl+k and paste it later using ctrl+u
 
     title Arch Linux
     linux /vmlinuz-linux-jwrdegoede
@@ -242,26 +238,6 @@ set language
 
     echo "LANG=en_US.UTF-8" > /etc/locale.conf
 
-Configure power management settings
-
-    nano /etc/default/tlp
-
-Change the line starting with `DISK_DEVICES="` to `DISK_DEVICES="mmcblk0"`  
-and uncomment and change `#DISK_IOSCHED="` to `DISK_IOSCHED="deadline"`
-
-CTRL+x, then y then ↵ to save and exit
-
-Configure the fan
-
-    cp /etc/default/gpd-fan.example /etc/default/gpd-fan
-
-Uncomment all the lines that are settings.  
-CTRL+x, then y then ↵ to save and exit
-
-Since there is no "PC speaker" (not to be confused with the speaker connected to the sound card) we get an error during boot pretaining to loading the pcspkr driver, to fix this run.
-
-    echo "blacklist pcspkr" > /etc/modprobe.d/nobeep.conf
-
 ## Congrats, you may now reboot the system. You can install whatever desktop enviornment you like, now or after reboot. Or you can reboot to test if its working, then boot into the USB again and take a backup of your install using `clonezilla` which is included on the USB.
 
 After the reboot you may want to install pacaur to get access to AUR. Dont do this before rebooting, and dont do it as root.
@@ -282,5 +258,3 @@ After the reboot you may want to install pacaur to get access to AUR. Dont do th
 Hans de Goede for making the kernel  
 [njkli](https://github.com/njkli/) for compiling the kernel and updating it  
 u/sultanmvp for being awesome  
-
-Edits: I fix anything as I find typos
