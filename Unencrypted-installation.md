@@ -102,11 +102,6 @@ Install the bootloader
     bootctl install
 
 Configure bootloader  
-
-```diff
-- configuring bootloader instructions not tested yet
-```
-Configure bootloader  
 First we want to write down the PARTUUID of the partition with this weird command
 
     blkid | grep mmcblk0p2 | cut -f8 -d\" > /boot/loader/entries/arch.conf
