@@ -54,4 +54,4 @@ If you want to be able to copy paste the commands from another PC using SSH foll
 ## Partitioning
 
 [Continue the guide with full disk encryption](https://github.com/sigboe/GPD-Arch-LUKS-LVM/wiki/Encrypted-installation) (recommended)  
-Continue the guide without disk encryption (guide not yet written)
+[Continue the guide without disk encryption](https://github.com/sigboe/GPD-Arch-LUKS-LVM/wiki/Unencrypted-installation)
