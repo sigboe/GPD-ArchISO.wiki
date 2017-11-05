@@ -84,7 +84,7 @@ Mount home and boot
 
 ### Installing
 
-Install Arch some things needed for AUR repository and an easier text editor.
+Install Arch, some things needed for AUR repository and an easier text editor.
 
     pacstrap /mnt base base-devel nano zsh grml-zsh-config tlp
 
