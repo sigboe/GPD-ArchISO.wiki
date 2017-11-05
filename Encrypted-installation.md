@@ -129,6 +129,7 @@ You will only see the UUID. You can put it into nano's clipboard by pressing ctr
 
     title Arch Linux
     linux /vmlinuz-linux-jwrdegoede
+    initrd /intel-ucode.img
     initrd /initramfs-linux-jwrdegoede.img
     options cryptdevice=UUID=xxxx-yyyy-zzzz-aaaa:luks root=/dev/mapper/rootvg-root quiet rw fbcon=rotate:1
 
