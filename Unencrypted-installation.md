@@ -104,8 +104,38 @@ Install the bootloader
 Configure bootloader  
 
 ```diff
-- Will write this part soon
+- configuring bootloader instructions not tested yet
 ```
+Configure bootloader  
+First we want to write down the PARTUUID of the partition with this weird command
+
+    blkid | grep mmcblk0p2 | cut -f8 -d\" > /boot/loader/entries/arch.conf
+
+Then edit the file
+
+    nano /boot/loader/entries/arch.conf
+
+You will only see the UUID. You can put it into nano's clipboard by pressing ctrl+k and paste it later using ctrl+u
+
+    title Arch Linux
+    linux /vmlinuz-linux-jwrdegoede
+    initrd /intel-ucode.img
+    initrd /initramfs-linux-jwrdegoede.img
+    options  root=PARTUUID=xxxx-yyyy-zzzz-aaaa quiet rw fbcon=rotate:1
+
+paste the PARTUUID in after `options root=PARTUUID=` and before ` quiet rw fbcon=rotate:1`  
+CTRL+x, then y then ↵ to save and exit
+
+
+Make this the default boot entry
+
+    nano /boot/loader/loader.conf
+
+Have the text be
+
+    timeout 2
+    default arch
+
 ## Do some basic config
 
 Create your user
