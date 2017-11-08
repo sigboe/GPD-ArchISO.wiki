@@ -17,7 +17,7 @@ After that you could reboot or just start it like this
 
 Now you will find that the screen is rotated unlike the terminal. Right clicking on the desktop and clicking Display Settings should get you to where you can fix this, but at the time of writing this isn't working. So what I did was to edit the file `~/.config/monitors.xml` In the section transformation you want it to be rotated right. Like the following excerpt 
 
-```
+```xml
 ...
       <transform>
         <rotation>right</rotation>
@@ -36,7 +36,7 @@ Make the contents of all the xml file as described below. You can do that by usi
 
     curl -L https://git.io/vFEYT | sudo tee `ls -r /usr/share/caribou/layouts/*/*.xml`
 
-```
+```xml
 <?xml version="1.0"?>
 <layout xmlns:xi="http://www.w3.org/2001/XInclude">
 </layout>
