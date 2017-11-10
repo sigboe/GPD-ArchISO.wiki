@@ -49,4 +49,4 @@ In the field called `Host Name` you can type the IP of the GPD Pocket, then clic
 log in using the username `root` and the password you already set. You can now run commands on the GPD and can even copy paste commands.
 
 
-Go back to the [guide](Home.md)
+Go back to the [guide](Home)
