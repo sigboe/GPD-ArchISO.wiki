@@ -182,4 +182,5 @@ set language
 
 ## Congrats, you may now reboot the system. You can install whatever desktop enviornment you like, now or after reboot. Or you can reboot to test if its working, then boot into the USB again and take a backup of your install using `clonezilla` which is included on the USB.
 
-Now you may want access to [AUR](https://github.com/sigboe/GPD-Arch-LUKS-LVM/wiki/Access-to-AUR)
+Now you may want access to [AUR](https://github.com/sigboe/GPD-Arch-LUKS-LVM/wiki/Access-to-AUR)  
+Or install a Desktop enviornment like [Gnome](https://github.com/sigboe/GPD-Arch-LUKS-LVM/wiki/Install-Gnome-\(Desktop-Environment\)) or KDE.
