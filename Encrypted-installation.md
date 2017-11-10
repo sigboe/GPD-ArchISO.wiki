@@ -100,12 +100,6 @@ Remote control your installation
 
     arch-chroot /mnt /usr/bin/zsh
 
-### Install some of the GPD packages
-
-Install some packages related to the GPD
-
-    pacman -Syyu --force gpd-pocket-support linux-jwrdegoede-docs linux-jwrdegoede-headers 
-
 ## Configuring boot environment
 
 Then make the initramfs
