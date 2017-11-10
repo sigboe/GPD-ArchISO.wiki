@@ -12,3 +12,5 @@ In AUR you can install packages by building or packaging the the files semi manu
     makepkg -si
     cd
     rm -rf {cower,pacaur}
+
+Or install a Desktop enviornment like [Gnome](https://github.com/sigboe/GPD-Arch-LUKS-LVM/wiki/Install-Gnome-\(Desktop-Environment\)) or KDE.

@@ -41,3 +41,5 @@ Make the contents of all the xml file as described below. You can do that by usi
 <layout xmlns:xi="http://www.w3.org/2001/XInclude">
 </layout>
 ```
+
+Now you may want access to [AUR](https://github.com/sigboe/GPD-Arch-LUKS-LVM/wiki/Access-to-AUR)
