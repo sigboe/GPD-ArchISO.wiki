@@ -1,7 +1,7 @@
 # Arch Linux with LUKS LVM on GPD Pocket
 Tutorial how to install Arch Linux with full disk encryption on GPD Pocket
 
-If you want to use an unmodified ArchISO (from https://archlinux.org ) go to [the old guide](https://github.com/sigboe/GPD-Arch-LUKS-LVM/wiki/Installing-using-unmodified-ArchISO). The following guide is for the custom ISO with preloaded drivers, settings and help files.
+If you want to use an unmodified ArchISO (from https://archlinux.org ) go to [the old guide](Install-official-ArchISO). The following guide is for the custom ISO with preloaded drivers, settings and help files.
 
 ```diff
 - The custom ISO has not yet been released and will be released shortly
@@ -49,9 +49,9 @@ Connect to a WPA/WPA2 network
 
 ### Optional
 
-If you want to be able to copy paste the commands from another PC using SSH follow the page on [SSH](https://github.com/sigboe/GPD-Arch-LUKS-LVM/wiki/SSH) before you continue.
+If you want to be able to copy paste the commands from another PC using SSH follow the page on [SSH](SSH) before you continue.
 
 ## Partitioning
 
-[Continue the guide with full disk encryption](https://github.com/sigboe/GPD-Arch-LUKS-LVM/wiki/Encrypted-installation) (recommended)  
-[Continue the guide without disk encryption](https://github.com/sigboe/GPD-Arch-LUKS-LVM/wiki/Unencrypted-installation)
+[Continue the guide with full disk encryption](Encrypted-installation) (recommended)  
+[Continue the guide without disk encryption](Unencrypted-installation)
