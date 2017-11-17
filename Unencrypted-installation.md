@@ -167,4 +167,4 @@ set language
 ## Congrats, you may now reboot the system. You can install whatever desktop enviornment you like, now or after reboot. Or you can reboot to test if its working, then boot into the USB again and take a backup of your install using `clonezilla` which is included on the USB.
 
 Now you may want access to [AUR](Access-to-AUR)  
-Or install a Desktop environment lik [Gnome](Install-Gnome) or KDE.
+Or install a Desktop environment lik [Gnome](Install-Gnome) or [KDE](Install-KDE).

@@ -13,4 +13,4 @@ In AUR you can install packages by building or packaging the the files semi manu
     cd
     rm -rf {cower,pacaur}
 
-Or install a Desktop enviornment like [Gnome](Install-Gnome)) or KDE.
+Or install a Desktop enviornment like [Gnome](Install-Gnome) or [KDE](Install-KDE).
