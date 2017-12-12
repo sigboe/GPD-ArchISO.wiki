@@ -3,10 +3,6 @@ Tutorial how to install Arch Linux with full disk encryption on GPD Pocket
 
 If you want to use an unmodified ArchISO (from https://archlinux.org ) go to [the old guide](Install-official-ArchISO). The following guide is for the custom ISO with preloaded drivers, settings and help files.
 
-```diff
-- The custom ISO has not yet been released and will be released shortly
-```
-
 
 ## Making the USB Stick
 
