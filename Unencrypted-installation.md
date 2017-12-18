@@ -99,7 +99,7 @@ Install the bootloader
 Configure bootloader  
 First we want to write down the PARTUUID of the partition with this weird command
 
-    blkid | grep mmcblk0p2 | cut -f8 -d\" > /boot/loader/entries/arch.conf
+    blkid | grep mmcblk0p3 | cut -f10 -d\" > /boot/loader/entries/arch.conf
 
 Then edit the file
 
