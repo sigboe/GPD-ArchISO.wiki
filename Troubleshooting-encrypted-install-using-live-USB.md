@@ -26,4 +26,4 @@ Then you will want the rest of your partitions mounted. The guide has /home as i
 
 Finally you want to chroot into your enviornment.
 
-arch-chroot /mnt /usr/bin/zsh  
+    arch-chroot /mnt /usr/bin/zsh  
