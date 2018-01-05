@@ -111,9 +111,9 @@ You will only see the UUID. You can put it into nano's clipboard by pressing ctr
     linux /vmlinuz-linux-jwrdegoede
     initrd /intel-ucode.img
     initrd /initramfs-linux-jwrdegoede.img
-    options  root=PARTUUID=xxxx-yyyy-zzzz-aaaa quiet rw fbcon=rotate:1
+    options  root=PARTUUID=xxxx-yyyy-zzzz-aaaa quiet rw
 
-paste the PARTUUID in after `options root=PARTUUID=` and before ` quiet rw fbcon=rotate:1`  
+paste the PARTUUID in after `options root=PARTUUID=` and before ` quiet rw`  
 CTRL+x, then y then ↵ to save and exit
 
 
