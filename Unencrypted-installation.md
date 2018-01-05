@@ -72,7 +72,7 @@ Mount home and boot
 
 Install Arch, some things needed for AUR repository and an easier text editor.
 
-    pacstrap /mnt base base-devel nano zsh grml-zsh-config tlp
+    pacstrap /mnt base base-devel nano zsh grml-zsh-config tlp dialog openssl-1.0
 
 Generate the fstab
 
