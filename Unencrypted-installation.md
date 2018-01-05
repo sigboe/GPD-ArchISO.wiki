@@ -108,9 +108,9 @@ Then edit the file
 You will only see the UUID. You can put it into nano's clipboard by pressing ctrl+k and paste it later using ctrl+u
 
     title Arch Linux
-    linux /vmlinuz-linux-jwrdegoede
+    linux /vmlinuz-gpd-pocket-linux-jwrdegoede
     initrd /intel-ucode.img
-    initrd /initramfs-linux-jwrdegoede.img
+    initrd /initramfs-gpd-pocket-linux-jwrdegoede.img
     options  root=PARTUUID=xxxx-yyyy-zzzz-aaaa quiet rw
 
 paste the PARTUUID in after `options root=PARTUUID=` and before ` quiet rw`  
