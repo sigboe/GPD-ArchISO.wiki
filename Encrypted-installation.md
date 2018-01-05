@@ -104,7 +104,7 @@ Remote control your installation
 
 Then make the initramfs
 
-    mkinitcpio -p linux-jwrdegoede
+    mkinitcpio -P
 
 Install the bootloader
 
