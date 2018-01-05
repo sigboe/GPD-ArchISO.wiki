@@ -26,21 +26,11 @@ Ethernet should just work, but it is only suggested if you have a USB-C dock or 
 
 For extensive information on connecting via  see the [Arch Wiki](https://wiki.archlinux.org/index.php/Wireless_network_configuration#Manual_setup). For condensed instructions read on.
 
-Check if your wireless card is up.
+Open the WiFi menu
 
-    ip link show wlp1s0
+    wifi-menu
 
-If its not up, you can activate it.
-
-    ip link set wlp1s0 up
-
-To see what access points are available.
-
-    iw dev wlp1s0 scan | less
-
-Connect to a WPA/WPA2 network
-
-    wpa_supplicant -i wlp1s0 -c <(wpa_passphrase "your_SSID" "your_key")
+Follow the instructions to connect.
 
 
 ### Optional
